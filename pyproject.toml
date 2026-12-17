@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dj-google-calendar"
+version = "0.1.0"
+description = "A small reusable Django app that keeps a read-only copy of a Google Calendar."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Bruce Stull" }]
+dependencies = [
+    "Django>=4.2",
+    "google-api-python-client>=2.100",
+    "google-auth>=2.23",
+    "tzdata",
+]
+
+[project.urls]
+Homepage = "https://github.com/brucestull/dj-google-calendar"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dj_google_calendar"]
+
+[dependency-groups]
+dev = ["coverage>=7.6"]
+
+[tool.coverage.run]
+source = ["dj_google_calendar"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 100

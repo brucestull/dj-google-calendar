@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Virtual envs / uv
+.venv/
+
+# Google login files and exported calendar data: never commit these
+.env
+credentials.json
+client_secret*.json
+*token*.json
+calendar_events.json
+calendars.json
+
+# Tests (this is a library: no lock file, so tests run on current releases)
+.coverage
+uv.lock
